@@ -1,0 +1,39 @@
+{
+ "device": "cpu (torch)",
+ "probe": [
+  "torch 2.15.0+cu132 imported",
+  "torch_tpu: not available (ModuleNotFoundError: No module named 'torch_tpu')",
+  "cuda: not available",
+  "cpu: using torch CPU"
+ ],
+ "benchmark": {
+  "device": "cpu (torch)",
+  "rows": [
+   {
+    "n_docs": 64,
+    "doc_tokens": 128,
+    "dim": 128,
+    "ms": 1.804,
+    "note": "cpu"
+   },
+   {
+    "n_docs": 512,
+    "doc_tokens": 128,
+    "dim": 128,
+    "ms": 48.008,
+    "note": "cpu"
+   },
+   {
+    "n_docs": 2048,
+    "doc_tokens": 128,
+    "dim": 128,
+    "ms": 99.845,
+    "note": "cpu"
+   }
+  ]
+ },
+ "accuracy": {
+  "tuning": 1.0,
+  "held_out": 1.0
+ }
+}

@@ -1,0 +1,40 @@
+COMMANDS FOR MISSION-9  (Git Bash / terminal)  -  Squad RUMELHART
+==================================================================
+Python 3.9+. torch is optional (pip install torch). Type commands by hand if pasting adds odd characters.
+
+0. OPEN THE REPOSITORY FOLDER
+   cd /c/path/to/SQUADRON_RUMELHART_Mission-9
+
+1. RUN EACH STATION
+   (cd 04_Systems_Architect   && python adaptive_rag_tpu_router.py)
+   (cd 02_Protocol_Specialist && python crag_selfrag_protocol.py)
+   (cd 01_Data_Specialist     && python torchtpu_hbm_indexer.py)
+   (cd 03_Security_Sentinel   && python route_hijack_sentinel.py)
+   (cd 04_Systems_Architect   && python run_mission.py)        # integrated experiments -> mission_results.json
+   (cd 04_Systems_Architect   && python tpu_smoke_test.py)     # device probe + einsum timing (use this on Colab/Kaggle/TRC)
+
+2. RUN ALL UNIT TESTS (66 tests)
+   for t in 01_Data_Specialist/test_torchtpu_hbm_indexer.py 02_Protocol_Specialist/test_crag_selfrag_protocol.py 03_Security_Sentinel/test_route_hijack_sentinel.py 04_Systems_Architect/test_adaptive_rag_tpu_router.py 04_Systems_Architect/test_integration.py; do (cd "$(dirname $t)" && python "$(basename $t)" 2>&1 | tail -3); done
+
+3. FREE TPU (Option 1 Colab v5e-1 / 2 Kaggle / 3 TRC)
+   Open ps09_tpu_colab.ipynb on the TPU runtime, upload the full zip, adapt the torch_tpu install cell to Google's current docs,
+   then run tpu_smoke_test.py. Paste the printed device line and timings into the report's Free TPU Hardware Report.
+
+4. NOTEBOOK (optional)
+   jupyter notebook ps09_solution.ipynb      # run from the repository root
+
+5. DIAGRAM (optional; needs Graphviz)
+   dot -Tpng 04_Systems_Architect/architecture_diagram.dot -o architecture.png
+
+6. PUSH TO GITHUB
+   git init
+   git add .
+   git commit -m "Mission-09: Adaptive RAG, CRAG, Self-RAG, TorchTPU HBM indexer, route-hijack sentinel, report"
+   git branch -M main
+   git remote add origin https://github.com/<your-user>/SQUADRON_RUMELHART_Mission-9.git
+   git push -u origin main
+   (If origin already exists: git remote set-url origin <url>)
+
+7. MOODLE
+   The task names the report mission-09-doc.md / mission-09-doc.pdf. Our report is SQUADRON_RUMELHART-MISSION-9_FINAL_REPORT.pdf:
+   upload a copy renamed to mission-09-doc.pdf (and put the repo link in Tab 4).

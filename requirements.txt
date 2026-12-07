@@ -1,0 +1,8 @@
+# Mission-09 (SEC-09-LMC)
+# The code and tests run with the Python standard library alone (3.9+): without torch the indexer uses a pure-Python path.
+# Optional, for the real bfloat16 / einsum path (CPU/GPU):
+torch
+# Only to re-run the notebooks:
+jupyter
+nbformat
+# TPU: install torch_tpu following Google's current TorchTPU instructions (see ps09_tpu_colab.ipynb); not installable from here.

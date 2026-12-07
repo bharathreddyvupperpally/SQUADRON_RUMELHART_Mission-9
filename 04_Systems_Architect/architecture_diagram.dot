@@ -1,0 +1,23 @@
+digraph AURA_Subsystem_09 {
+  rankdir=TB; nodesep=0.3; ranksep=0.45; node [shape=box, fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+  user [label="user / agent query", shape=oval];
+  dev [label="A  get_compute_device()\ntorch_tpu -> cuda -> cpu", style=filled, fillcolor="#dcfce7"];
+  router [label="A  AdaptiveRAGRouter\nRoute A / B / C + decompose", style=filled, fillcolor="#dcfce7"];
+  loop [label="D  LoopGuard\nH_max = 3, Jaccard < 0.80", style=filled, fillcolor="#fee2e2"];
+  hbm [label="C  TorchTPUHBMIndexer\nbfloat16 tensors in HBM\ndense + ColBERT MaxSim (einsum)", style=filled, fillcolor="#dbeafe"];
+  corpus [label="corpus: local archive\n+ LMC relay (untrusted)", shape=cylinder];
+  san [label="D  RouteHijackSentinel\nquarantine hijack / spoof strips\nroute pinning", style=filled, fillcolor="#fee2e2"];
+  crag [label="B  CRAGEvaluator\nCORRECT >= .72 | AMBIGUOUS | INCORRECT < .38\nstrips + relay reformulation", style=filled, fillcolor="#fef9c3"];
+  srag [label="B  SelfRAGCritiqueScorer\n[ISREL] [ISSUP] [ISUSE]", style=filled, fillcolor="#fef9c3"];
+  res [label="C  EpistemicContradictionResolver\nreliability x recency x validity", style=filled, fillcolor="#dbeafe"];
+  ans [label="grounded answer", shape=oval];
+  param [label="parametric answer\n(Route A only)", shape=oval];
+  user -> router; dev -> router [label="device"]; dev -> hbm [label="device"];
+  router -> param [label="Route A"];
+  router -> loop [label="Route C sub-queries"]; loop -> hbm [label="admitted hops"];
+  router -> hbm [label="Route B"];
+  corpus -> hbm; hbm -> san [label="top-k docs"]; san -> crag [label="clean docs only"];
+  crag -> srag [label="strips"]; crag -> res [label="conflicting claims", style=dashed];
+  srag -> ans; res -> ans;
+  san -> router [label="pin: never below decided route", style=dashed, color=red];
+}
